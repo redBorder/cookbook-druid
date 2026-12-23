@@ -1,6 +1,14 @@
 cookbook-druid CHANGELOG
 ===============
 
+## 4.0.0
+
+  - Miguel Negrón
+    - [a788933] Merge pull request #99 from redBorder/improvement/#27292_remove_consul
+  - manegron
+    - [a788933] Merge pull request #99 from redBorder/improvement/#27292_remove_consul
+    - [095e6cc] Remove consul dependencies
+
 ## 3.3.2
 
   - manegron
