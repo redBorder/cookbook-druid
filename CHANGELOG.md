@@ -1,6 +1,14 @@
 cookbook-druid CHANGELOG
 ===============
 
+## 4.0.1
+
+  - Miguel Negrón
+    - [ce0b5ac] Merge pull request #100 from redBorder/bugfix/historical_minimum_heap
+  - manegron
+    - [ce0b5ac] Merge pull request #100 from redBorder/bugfix/historical_minimum_heap
+    - [dde0f74] Keep a minimum heap for the Druid historical when its memory is low
+
 ## 4.0.0
 
   - Miguel Negrón
