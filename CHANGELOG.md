@@ -1,6 +1,14 @@
 cookbook-druid CHANGELOG
 ===============
 
+## 4.0.2
+
+  - Miguel Negrón
+    - [a956e72] Merge pull request #101 from redBorder/improvement/remove_druid_sysmonitor
+  - manegron
+    - [a956e72] Merge pull request #101 from redBorder/improvement/remove_druid_sysmonitor
+    - [4c19af8] Remove the Druid SysMonitor that fails on the virtual IP alias
+
 ## 4.0.1
 
   - Miguel Negrón
