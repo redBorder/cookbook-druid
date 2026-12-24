@@ -53,7 +53,7 @@ action :add do
     # Compute the number of processing threads based on CPUs
     processing_threads = cpu_num > 1 ? [ [cpu_num, 8].min.to_i, 1 ].max.to_i : 1 if processing_threads.nil?
     num_merge_buffers = [ processing_threads / 4, 2 ].max.to_i
-    heap_historical_memory_kb, processing_memory_buffer_b = compute_memory(memory_kb, processing_threads)
+    heap_historical_memory_kb, processing_memory_buffer_b = compute_memory(memory_kb, processing_threads, num_merge_buffers)
     offheap_historical_memory_kb = (processing_memory_buffer_b * (num_merge_buffers + processing_threads + 1) / 1024).to_i
 
     # Ensure the heap memory value is at least as large as the calculated on-heap memory
