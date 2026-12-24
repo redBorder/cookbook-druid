@@ -1,6 +1,14 @@
 cookbook-druid CHANGELOG
 ===============
 
+## 4.0.3
+
+  - Miguel Negrón
+    - [80e25f0] Merge pull request #102 from redBorder/improvement/druid_exit_on_oom
+  - manegron
+    - [80e25f0] Merge pull request #102 from redBorder/improvement/druid_exit_on_oom
+    - [7c05f83] Make druid exit on OutOfMemoryError so systemd starts it again
+
 ## 4.0.2
 
   - Miguel Negrón
