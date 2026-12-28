@@ -1,6 +1,13 @@
 cookbook-druid CHANGELOG
 ===============
 
+## 4.0.4
+
+  - Miguel Negrón
+    - [36bde33] Merge pull request #103 from redBorder/feature/sbom
+  - manegron
+    - [36bde33] Generate the SBOM and the vulnerability report of each release
+
 ## 4.0.3
 
   - Miguel Negrón

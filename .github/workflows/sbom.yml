@@ -1,0 +1,50 @@
+name: Generate SBOM
+
+# SBOM (SPDX) of the cookbook and its scan of known vulnerabilities, on every push and
+# pull request: a Critical or High vulnerability with a fix fails the check (LINCE task 25)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  sbom:
+    name: Generate SBOM
+    runs-on: ubuntu-latest
+    env:
+      NAME: ${{ github.event.repository.name }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Generate Gemfile.lock (if needed)
+        run: |
+          if [ -f Gemfile ] && [ ! -f Gemfile.lock ]; then
+            bundle lock || true
+          fi
+
+      - name: Install Syft
+        uses: anchore/sbom-action/download-syft@v0
+
+      - name: Generate SBOM
+        run: |
+          VERSION=$(grep -o 'version\s*["'\''][^"'\'']*' ./resources/metadata.rb 2>/dev/null | sed 's/version\s*["'\'']//;s/["'\'']//')
+          VERSION=${VERSION:-latest}
+          syft scan dir:. --source-name "$NAME" --source-version "$VERSION" -o spdx-json="$NAME-sbom.spdx.json"
+
+      - name: Install Trivy
+        run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+
+      - name: Scan SBOM with Trivy
+        run: |
+          trivy sbom --format json --output "$NAME-vulnerabilities.json" "$NAME-sbom.spdx.json"
+          trivy sbom --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed "$NAME-sbom.spdx.json"
+
+      - name: Upload SBOM artifact
+        if: ${{ always() && !env.ACT }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.repository.name }}-sbom-spdx
+          path: |
+            ${{ github.event.repository.name }}-sbom.spdx.json
+            ${{ github.event.repository.name }}-vulnerabilities.json
