@@ -1,6 +1,13 @@
 cookbook-druid CHANGELOG
 ===============
 
+## 4.0.6
+
+  - Miguel Negrón
+    - [fd96464] Merge pull request #108 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [81f8eeb] Update the pinned actions to their Node 24 versions
+
 ## 4.0.5
 
   - Miguel Negrón
