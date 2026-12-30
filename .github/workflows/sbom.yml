@@ -40,19 +40,16 @@ jobs:
           tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP/bin" trivy
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
-      # Ruby cookbooks: Gemfile.lock gives Syft the gems (nothing without a Gemfile)
-      - name: Generate Gemfile.lock (if needed)
-        run: |
-          if [ -f Gemfile ] && [ ! -f Gemfile.lock ]; then
-            bundle lock || true
-          fi
-
       # Version from VERSION, or from resources/metadata.rb in the cookbooks
       - name: Generate SBOM
         run: |
           VERSION=$(cat ./VERSION 2>/dev/null || sed -n 's/^version[[:space:]]*//p' ./resources/metadata.rb 2>/dev/null | tr -d "'\"" || true)
           VERSION=${VERSION:-latest}
           syft scan dir:. --exclude './.github/**' --source-name "$NAME" --source-version "$VERSION" -o spdx-json="$NAME-sbom.spdx.json"
+
+      # What the cookbook brings with it: the cookbooks it depends on and the packages it installs
+      - name: Add the dependencies of the cookbook to the SBOM
+        run: python3 .github/sbom-cookbook-deps.py "$NAME-sbom.spdx.json" resources
 
       - name: Scan SBOM with Trivy
         run: |

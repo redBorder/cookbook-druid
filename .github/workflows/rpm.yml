@@ -76,13 +76,6 @@ jobs:
         run: |
           find ./rpms -type f -not -name '*.rpm' -exec rm {} \;
 
-      - name: Generate Gemfile.lock (if needed)
-        if: success()
-        run: |
-          if [ -f Gemfile ] && [ ! -f Gemfile.lock ]; then
-            bundle lock || true
-          fi
-
       # SBOM (SPDX) and scan report of the release (LINCE task 25): the source without the
       # workflows and the payload of the built RPMs (the binaries carry their modules and Go
       # version). A Critical or High vulnerability with a fix stops the release
@@ -112,6 +105,10 @@ jobs:
       - name: Generate SBOM
         run: |
           syft scan dir:. --exclude './.github/**' --exclude './rpms/**' --source-name "${{ github.event.repository.name }}" --source-version "${{ env.TAG }}" -o spdx-json="${{ github.event.repository.name }}-sbom.spdx.json"
+
+      # What the cookbook brings with it: the cookbooks it depends on and the packages it installs
+      - name: Add the dependencies of the cookbook to the SBOM
+        run: python3 .github/sbom-cookbook-deps.py "${{ github.event.repository.name }}-sbom.spdx.json" resources
 
       - name: Scan SBOM with Trivy
         run: |
