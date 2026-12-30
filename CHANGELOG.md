@@ -1,6 +1,13 @@
 cookbook-druid CHANGELOG
 ===============
 
+## 4.0.7
+
+  - Miguel Negrón
+    - [c878fda] Merge pull request #109 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [53f8f9f] Add the cookbook dependencies and the installed packages to the SBOM
+
 ## 4.0.6
 
   - Miguel Negrón
