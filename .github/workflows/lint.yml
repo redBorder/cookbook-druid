@@ -7,16 +7,21 @@ name: lint
     branches:
       - '**'
 
+permissions:
+  contents: read
+
 jobs:
   cookstyle:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-    - uses: ruby/setup-ruby@v1
+    - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
+      with:
+        persist-credentials: false
+    - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
       with:
         ruby-version: 2.7
         bundler-cache: true
-    - uses: r7kamura/rubocop-problem-matchers-action@v1 # this shows the failures in the PR
+    - uses: r7kamura/rubocop-problem-matchers-action@59f1a0759f50cc2649849fd850b8487594bb5a81 # v1.2.2
     - name: Run cookstyle
       working-directory: ./resources
       run: bundle exec cookstyle
